@@ -1,1 +1,43 @@
-
+from PIL import Image
+image=Image.open('leon.jpg')
+image
+image.format
+image.size
+image.mode
+gray=image.convert('L')
+gray
+from PIL import ImageOps
+neg=ImageOps.invert(image.convert('RGB'))
+neg
+sol=ImageOps.solarize(image,threshold=120)
+sol
+eql=ImageOps.equalize(image)
+eql
+image2=image.resize((500,300))
+image2
+horflip=ImageOps.mirror(image2)
+horflip
+verflip=ImageOps.flip(horflip)
+verflip
+r1=image2.transpose(Image.ROTATE_90)
+r1
+r2=image2.rotate(45,expand=True)
+r2
+crp=image.crop((453,29,1310,773))
+crp
+crp.save('crp_image.jpg')
+from PIL import ImageFilter
+b1=image2.filter(ImageFilter.BoxBlur(4))
+b1
+b2=image2.filter(ImageFilter.SHARPEN)
+b2
+gray=image2.convert('L')
+gray
+edge=gray.filter(ImageFilter.FIND_EDGES)
+edge
+t=gray.filter(ImageFilter.EMBOSS)
+t
+s=image.filter(ImageFilter.EMBOSS)
+s
+b4=image2.filter(ImageFilter.SMOOTH)
+b4
